@@ -14,7 +14,6 @@ MarkItDown is a lightweight Python utility that converts virtually any file form
 
 ## Features
 
-- **Drag-and-drop conversion** — drop any supported file directly onto the app
 - **Batch queue** — convert multiple files at once with per-file status tracking
 - **Live Markdown preview** — see the output side-by-side as files convert
 - **URL conversion** — paste any URL or YouTube link to convert it directly
@@ -73,7 +72,7 @@ Or run directly:
 python app.py
 ```
 
-The launcher will automatically install the required GUI packages (`customtkinter`, `tkinterdnd2`, `openai`) if they are not already present, then launch the app.
+The launcher will automatically install the required GUI packages (`customtkinter`, `openai`) if they are not already present, then launch the app.
 
 ### Step 3 — Follow the Setup Wizard
 
@@ -157,7 +156,7 @@ markitdown-gui/
 │       ├── __init__.py
 │       ├── main_window.py      # Main window with sidebar navigation
 │       ├── setup_wizard.py     # First-run installation wizard
-│       ├── convert_tab.py      # Drag-and-drop conversion interface
+│       ├── convert_tab.py      # File conversion interface
 │       ├── plugins_tab.py      # Plugin management interface
 │       ├── settings_tab.py     # LLM, output, Azure, appearance settings
 │       └── about_tab.py        # About screen
@@ -191,7 +190,6 @@ When adding new features, keep in mind:
 
 - **MarkItDown** — [Microsoft / AutoGen Team](https://github.com/microsoft/markitdown) (MIT License)
 - **CustomTkinter** — [Tom Schimansky](https://github.com/TomSchimansky/CustomTkinter)
-- **tkinterdnd2** — [pmgagne](https://github.com/pmgagne/tkinterdnd2)
 
 ---
 
