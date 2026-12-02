@@ -1,0 +1,5 @@
+# This PC uses the GNU Rust toolchain without a separate MinGW install, so the
+# patched windows-link crate (vendor/) links Windows DLLs directly from System32.
+# It is added as a linker argument so it is searched after Rust's own libraries.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-arg=-LC:/Windows/System32"]

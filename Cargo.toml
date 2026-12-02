@@ -1,0 +1,39 @@
+[package]
+name = "markdown_studio"
+version = "2.0.0"
+edition = "2024"
+description = "Turn Word, PDF, PowerPoint and other documents into clean Markdown with MarkItDown, plus a cleanup tool for headers, footers and page numbers."
+readme = "README.md"
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "system_fonts", "wgpu", "persistence", "x11", "wayland"] }
+egui_commonmark = "0.27.0"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+regex = "1.13.2"
+rfd = "0.18.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[patch.crates-io]
+# See vendor/windows-link/src/lib.rs: links Windows DLLs without dlltool.
+windows-link = { path = "vendor/windows-link" }
+
+[profile.release]
+opt-level = 3
+strip = true
+
+# Keep everyday (debug) builds quick to run: optimise the libraries and lightly
+# optimise the app itself, so big documents scroll smoothly.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Windows: web requests for update checks through Windows' own WinHTTP.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Networking_WinHttp"] }
+
+# Only on macOS: lets the screenshot option open without stealing focus.
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = { version = "0.30.13", default-features = false }

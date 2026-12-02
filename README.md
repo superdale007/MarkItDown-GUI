@@ -1,200 +1,87 @@
-# MarkItDown GUI
+# Markdown Studio
 
-A cross-platform desktop GUI for [Microsoft MarkItDown](https://github.com/microsoft/markitdown) — built by the [AutoGen Team](https://github.com/microsoft/autogen).
+**Messy documents in, clean Markdown out.**
 
-Convert PDFs, Word docs, PowerPoints, Excel sheets, images, audio files, YouTube URLs, and more to clean Markdown — no command line required.
+Markdown Studio turns Word, PDF, PowerPoint, Excel, HTML and text files into clean Markdown. Microsoft's free [MarkItDown](https://github.com/microsoft/markitdown) does the converting, and a built-in cleanup tool strips out the junk that usually comes along for the ride: running headers and footers, page numbers, broken lines, split words and more.
 
----
+Perfect for feeding documents to AI tools, building notes, or just getting readable text out of a stubborn PDF. Everything happens on your computer.
 
-## What is MarkItDown?
+![Markdown Studio](docs/screenshot.png)
 
-MarkItDown is a lightweight Python utility that converts virtually any file format into Markdown, making content ready for LLMs, RAG pipelines, or plain reading. It was built by Microsoft's AutoGen Team and is available at [github.com/microsoft/markitdown](https://github.com/microsoft/markitdown).
+## What it does
 
----
+- **Drop in files or whole folders:** PDF, DOCX, PPTX, XLSX, HTML, CSV, EPUB, TXT, Markdown and pictures.
+- **Cleanup tool** that runs after conversion, with changes you see instantly: headers and footers, page numbers, repeated lines, contents dot leaders, images, broken lines, split words, bullets, capital-letter headings, extra blank lines, plus your own "remove lines containing..." rules.
+- **Presets** (Off, Gentle, Standard, Thorough) and a **Removed** list with a Keep button for every line, so nothing disappears without you knowing.
+- **Preview, Markdown and "Before cleanup" views**, fast even for very long documents.
+- **Progress bar** with the current page, time left and a Cancel button.
+- **OCR for scanned PDFs** with free, open-source RapidOCR (or Tesseract), running on your computer.
+- **Save** next to the originals or into one folder, copy to the clipboard, and pick light or dark.
+- **Updates itself:** shows a pop-up when a new version is ready and installs it after checking its fingerprint.
+- **Add to the Start menu** (Applications folder on Mac, app menu on Linux) so search finds it.
+- Runs on **Windows, macOS and Linux**.
 
-## Features
-
-- **Batch queue** — convert multiple files at once with per-file status tracking
-- **Live Markdown preview** — see the output side-by-side as files convert
-- **URL conversion** — paste any URL or YouTube link to convert it directly
-- **Plugin manager** — install, enable, and disable third-party MarkItDown plugins
-- **Multi-LLM support** — configure OpenAI, Claude (Anthropic), Gemini (Google), or Manus for image descriptions and OCR
-- **Optional dependency installer** — add format support (PDF, audio, YouTube, Azure) from inside the app
-- **First-run setup wizard** — installs MarkItDown from the official GitHub source automatically
-- **Cross-platform** — runs on Windows, macOS, and Linux
-- **Dark/light theme** toggle
-
-### Supported File Formats
-
-| Category | Formats |
+| | |
 |---|---|
-| Documents | PDF, DOCX, DOC, PPTX, PPT, XLSX, XLS |
-| Web | HTML, HTM, URLs |
-| Data | CSV, JSON, XML |
-| Images | PNG, JPG, JPEG, GIF, BMP, TIFF, WEBP |
-| Audio | MP3, WAV |
-| Archives | ZIP, EPUB |
-| Email | MSG (Outlook) |
-| Video | YouTube URLs |
+| ![Light look](docs/screenshots/light.png) | ![Settings](docs/screenshots/settings.png) |
 
----
+## Download
 
-## Requirements
+Grab the file for your computer from the [Releases](../../releases/latest) page.
 
-- **Python 3.10 or higher** — [python.org/downloads](https://www.python.org/downloads/)
-- **git** — [git-scm.com](https://git-scm.com/) (required for source install; optional for PyPI install)
-
----
-
-## Quick Start
-
-### Step 1 — Clone this repo
-
-```bash
-git clone https://github.com/YOUR_USERNAME/markitdown-gui.git
-cd markitdown-gui
-```
-
-### Step 2 — Run the launcher
-
-**Linux / macOS:**
-```bash
-bash run.sh
-```
-
-**Windows:**
-```
-Double-click run.bat
-```
-
-Or run directly:
-```bash
-python app.py
-```
-
-The launcher will automatically install the required GUI packages (`customtkinter`, `openai`) if they are not already present, then launch the app.
-
-### Step 3 — Follow the Setup Wizard
-
-On first launch, the setup wizard will guide you through installing MarkItDown. It follows the **official AutoGen Team installation instructions**:
-
-**Source install (recommended):**
-```bash
-git clone https://github.com/microsoft/markitdown.git
-cd markitdown
-pip install -e packages/markitdown[all]
-```
-
-**PyPI install (quick):**
-```bash
-pip install markitdown[all]
-```
-
-The wizard handles this automatically — you just choose your preferred method.
-
----
-
-## Manual Dependency Install
-
-If you prefer to install dependencies yourself before running:
-
-```bash
-pip install -r requirements.txt
-```
-
-Then install MarkItDown separately using one of the methods above.
-
----
-
-## LLM Configuration
-
-MarkItDown can use an LLM to describe images embedded in files (PPTX, images) and to power the `markitdown-ocr` plugin. Configure your provider in **Settings**.
-
-| Provider | Notes |
+| Your computer | File |
 |---|---|
-| **OpenAI** | Uses `gpt-4o` or any OpenAI model |
-| **Claude (Anthropic)** | Uses the OpenAI-compatible endpoint at `api.anthropic.com/v1/` |
-| **Gemini (Google)** | Uses the OpenAI-compatible endpoint at `generativelanguage.googleapis.com/v1beta/openai/` |
-| **Manus** | Auto-detected from environment variables |
-| **Custom** | Enter any OpenAI-compatible base URL and API key |
+| Windows 10 / 11 | `markdown-studio-windows-x86_64.exe` |
+| Mac (Intel or Apple silicon) | `markdown-studio-macos-universal` |
+| Linux (64-bit PC) | `markdown-studio-linux-x86_64` |
 
-API keys are stored locally in `~/.markitdown-gui/settings.json` and are never committed to version control (see `.gitignore`).
+Put it in a folder of your own (for example Documents) before you run it. The app then offers to add itself to the Start menu, and new versions arrive by themselves.
 
----
-
-## Plugins
-
-MarkItDown supports third-party plugins. Plugins are **disabled by default** per MarkItDown's design — enable them in the Plugins tab.
-
-To find available plugins, search GitHub for [#markitdown-plugin](https://github.com/topics/markitdown-plugin).
-
-Notable plugins included in the GUI's known list:
-
-- **markitdown-ocr** — OCR support for embedded images in PDF/DOCX/PPTX/XLSX using LLM Vision
-- **pdf-to-markdown** — Enhanced PDF conversion optimized for LLM use
-- **markitdown-office-extension** — Customized converters for DOCX, PPTX, XLSX, EPUB, HTML
-- **markitdown-plasmate** — URL conversion via Plasmate (10-100x fewer tokens than BeautifulSoup)
-
----
-
-## Project Structure
+**You'll also need MarkItDown.** Markdown Studio uses Python with MarkItDown installed to do the converting (plain-text and Markdown files work without it). In a terminal, run:
 
 ```
-markitdown-gui/
-├── app.py                      # Entry point
-├── run.sh                      # Linux/macOS launcher
-├── run.bat                     # Windows launcher
-├── requirements.txt            # GUI dependencies
-├── README.md                   # This file
-├── .gitignore
-├── src/
-│   ├── __init__.py
-│   ├── constants.py            # App constants, LLM providers, plugin list
-│   ├── config_manager.py       # Config read/write, install helpers
-│   ├── converter.py            # MarkItDown wrapper + batch converter
-│   └── ui/
-│       ├── __init__.py
-│       ├── main_window.py      # Main window with sidebar navigation
-│       ├── setup_wizard.py     # First-run installation wizard
-│       ├── convert_tab.py      # File conversion interface
-│       ├── plugins_tab.py      # Plugin management interface
-│       ├── settings_tab.py     # LLM, output, Azure, appearance settings
-│       └── about_tab.py        # About screen
-└── assets/
-    └── (icons, images)
+pip install "markitdown[all]"
 ```
 
----
+For scanned PDFs, open **Settings → Install free OCR reader** (or run `pip install rapidocr onnxruntime`).
 
-## Configuration File
+**Seeing a security warning the first time?** Markdown Studio isn't code-signed yet.
+- **Windows:** "Windows protected your PC" → click **More info**, then **Run anyway**.
+- **Mac:** right-click the file and choose **Open**.
+- **Mac and Linux:** you may also need to run `chmod +x markdown-studio-*` in Terminal.
 
-User settings are stored at `~/.markitdown-gui/settings.json`. This file is excluded from git via `.gitignore` because it contains your API keys.
+## Privacy
 
-To reset all settings, delete this file and re-run the app.
+Everything happens on your computer. Your documents are never uploaded: MarkItDown runs with its cloud services (Azure Document Intelligence, Content Understanding) and AI plugins switched off, and OCR runs locally. The app only goes online to check GitHub for a new version (you can turn this off in Settings) and when you click a link such as the support buttons.
 
----
+## Found a bug or have an idea?
 
-## Contributing
+[Open an issue](../../issues/new/choose). For security problems, please [report privately](SECURITY.md) instead.
 
-Contributions are welcome. Please open an issue or pull request on GitHub.
+## Building from source
 
-When adding new features, keep in mind:
+Install [Rust](https://rustup.rs), then in this folder:
 
-- This GUI is a wrapper around MarkItDown — do not fork or modify the MarkItDown source
-- Follow the existing module structure (`src/ui/` for UI, `src/` for logic)
-- Test on all three platforms before submitting a PR
+```
+cargo build --release
+```
 
----
+The program is `target/release/markdown_studio` (`.exe` on Windows). On Linux you need the usual window libraries first (see `.github/workflows/release.yml` for the list).
 
-## Credits
+`samples/make_samples.py` makes small test documents (a PDF with headers and footers, a Word memo and a scanned PDF). `samples/make_big.py` makes a 400-page PDF for trying the progress bar.
 
-- **MarkItDown** — [Microsoft / AutoGen Team](https://github.com/microsoft/markitdown) (MIT License)
-- **CustomTkinter** — [Tom Schimansky](https://github.com/TomSchimansky/CustomTkinter)
+A note on `vendor/windows-link`, `build.rs` and `.cargo/config.toml`: these let the app build with the Windows GNU Rust toolchain when no MinGW tools are installed. They change nothing on macOS, Linux or the standard Windows (MSVC) toolchain.
 
----
+Maintainers: see [PUBLISHING.md](PUBLISHING.md) for how releases are built and published.
+
+## About the old MarkItDown GUI
+
+This repository used to hold **MarkItDown GUI**, an earlier Python version. Markdown Studio replaces it starting with version 2.0.0. The old version is still available from the [v1.0.0 release](../../releases/tag/v1.0.0).
 
 ## License
 
-This GUI wrapper is released under the MIT License.
+MIT. See [LICENSE](LICENSE).
 
-MarkItDown itself is licensed under the MIT License by Microsoft. Use of Microsoft trademarks or logos must follow [Microsoft's Trademark and Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general).
+## Support
+
+Markdown Studio is made by **DDID: [DaleDumbsITDown.com](https://daledumbsitdown.com)**. If it saves you time, you can buy me a coffee (or a Red Bull) on [Ko-fi](https://ko-fi.com/superdale) or via [PayPal @dalemeredith](https://paypal.me/dalemeredith).

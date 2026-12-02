@@ -1,39 +1,10 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.Python
-*.egg
-*.egg-info/
-dist/
-build/
-.eggs/
-.venv/
-venv/
-env/
+# Build output and test pictures (not part of the source)
+/target
+/shots
 
-# User config (contains API keys — never commit this)
-config/settings.json
-
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# Windows
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# MarkItDown source clone (optional — users clone this themselves)
-markitdown-source/
-
-# Shortcut creation flag (user-specific, not needed in repo)
-.shortcut_created
+# Big or generated test files (make them again with the scripts in samples/)
+/samples/__pycache__
+/samples/big-report.pdf
+/samples/long-notes.md
+/samples/sample-scanned.pdf
+/samples/*.clean.md
