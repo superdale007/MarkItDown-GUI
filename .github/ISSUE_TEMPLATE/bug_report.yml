@@ -1,0 +1,48 @@
+name: Bug report
+description: Something isn't working right in Markdown Studio
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make Markdown Studio better! A few quick questions help me fix things faster.
+        **Please don't post your private documents, passwords, or other private details.**
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options:
+        - Windows
+        - Mac
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Markdown Studio version
+      description: You can find it under Buy me a coffee > About.
+      placeholder: e.g. 2.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      description: The steps you took, if you know them.
+      placeholder: |
+        1. Added a PDF
+        2. Turned on Thorough cleanup
+        3. ...
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots help a lot. Please cover up anything private first.
